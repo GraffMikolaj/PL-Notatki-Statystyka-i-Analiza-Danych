@@ -1,0 +1,175 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[polish]{babel}
+\usepackage{parskip}
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+\title{Karta wzorów z statystyki i analizy danych.}
+\author{Mikołaj Graff}
+\date{Listopad 2026}
+
+\begin{document}
+\maketitle
+\textbf{Procentowy udział klasy:}
+\[
+\frac{l_k}{l_p} \cdot 100\% = \frac{P_w}{P_k} \cdot 100\%
+\]
+
+\noindent\textbf{Kąt wycinka koła:}
+\[
+\frac{l_k}{l_p} \cdot 360^\circ
+\]
+\vspace{\baselineskip}
+
+    $l_k$-Liczebność klasy.\\
+    $l_p$ - Liczebność próbki tj. suma liczebności wszystkich klas.\\
+    $P_w$ - Pole wycinka koła.\\
+    $P_k$ - Pole całego koła.\\
+
+\textbf{Średnia arytmetyczna n elementów}
+\[
+\xi_{avg} = \frac{1}{n} \sum_{k=1}^{n} \xi_k
+\]\\
+
+\textbf{Mediana $n$ elementów:}\\
+$\forall \xi_n, \xi_{n+1}: \xi_n \le \xi_{n+1}$\\
+\[
+\xi_{\text{med}}=
+\begin{cases}
+  \xi_{\left(\frac{n+1}{2}\right)}, & 2 \nmid n\\
+  \frac{1}{2}\left(\xi_{\frac{n}{2}}+\xi_{\frac{n}{2}+1}\right), & 2 \mid n
+\end{cases}
+\]
+\textbf{Wariancja próbki:}
+\[
+S^2 = \frac{1}{n-1} \sum_{k=1}^{n} (\xi_k - \xi_{avg})^2,\quad \text{gdzie $\xi_{avg}$ to średnia próbkowa}
+\]
+\textbf{Własności prawdopodobieństwa}
+\[
+\begin{gathered}
+  0 \le P(A) \le 1\\
+  P(\emptyset) = 0\\
+  P(\Omega) = 1\\
+  \text{Dla rozdzielnych wydarzeń $A_n \in \Omega$}\\
+  P\Big(\bigcup A_n\Big) = \sum P(A_n)\\
+  P(A^C)=1 - P(A)\\
+  Dla \quad A \subseteq B,\quad P(A) \le P(B) \quad i \quad P(B \setminus A)=P(A) - P(B)\\
+  P(A \cup B) = P(A) + P(B) - P(A \setminus B)\\
+  \text{Fun fact: P(X) jest homomorfizmem z $(\mathcal{P}(X); \cup)$ w $(\mathbb{R}; +)$}\\
+\end{gathered}
+\]
+Dla zbioru n zdarzeń jednakowo prawdopodobnych i |A|=k
+\[
+P(A)=\frac{k}{n}
+\]
+\textbf{Wzory kombinatoryczne}
+\[
+\begin{gathered}
+  {n \choose k} = \frac{n!}{k! (n-k)!} - \text{ilość sposobów na które można wybrać k elementów z zbioru n elementowego.}\\
+  k! \cdot {n \choose k} = \frac{n!}{(n-k)!} - \text{ilość k wariacji w zbiorze n elementowym bez powtórzeń.}
+\end{gathered}
+\]
+\textbf{Prawdopodobieństwo warunkowe}\
+\[
+P(B|A) = \frac{P(B \cap A)}{P(A)} \text{Prawdopodobieństwo zdarzenia B wtedy gdy zdarzenie A zajdzie}
+\]
+\textbf{Prawa De Morgana}
+\[
+\begin{gathered}
+  \big(A \cup B \big)^C = A^C \cap B^C\\
+  \big(A \cap B \big)^C = A^C \cup B^C
+\end{gathered}
+\]
+\textbf{Prawdopodobieństwo całkowite}
+\[
+P(A) = \sum_{k} P(A|B_k) P(B_k)
+\]
+\textbf{Zbiór Bayesa}
+\[
+P(B_l | A) = \frac{P(A | B_l) P(B_l)}{\sum_{k=1}^{m} P(A|B_k) P(B_k)}
+\]
+\textbf{Własności dystrybuanty}
+\[
+\begin{gathered}
+  F: \mathbb{R} \rightarrow [0;1]\\
+  \lim_{x \rightarrow - \infty} F(x) = 0\\
+  \lim_{x \rightarrow \infty} F(x) = 1\\
+  \forall x_1, x_2: x_1 \le x_2 \implies F(x_1) \le F(x_2)\\
+  \lim_{x \rightarrow x_{0}^{+}} F(x) = F(x_0)
+\end{gathered}
+\]
+\textbf{Przykładowe własności dystrybuanty}
+\[
+\begin{gathered}
+  a, b \in \mathbb{R}\\
+  P(a < X \le b) = F(b) - F(a) \\
+  P(a < X < b) = F(b) - F(a) - P(X = b) \\
+  P(a \le X \le b) = F(b) - F(a) + P(X = a) \\
+  P(a \le X < b) = F(b) - F(a) + P(X = a) - P(X = b)
+\end{gathered}
+\]
+\textbf{Zmienaa losowa X o rozkładzie $\{ (x_i, p(x_i)): i=1,2,...,m\}$}
+\[
+\sum_{i=1}^{m} p(x_i) = 1
+\]
+\[
+F(x) = \sum_{i: x_i \le x} p(x_i)
+\]
+\textbf{Wartością średnią nazywamy}
+\[
+\mu_X = \sum_{i} x_i p(x_i)
+\]
+zamieniając zmienną X na zmienną Y=g(X) funkcją rzeczywistą g otrzymujemy
+\[
+\mu_Y = \sum_{i} g(x_i) p(x_i)
+\]
+\textbf{Mediana zmiennej losowej X} o symbolu $Q_2$ i dystrybuancie F to dowolna liczba spełniająca te warunki
+\[
+F(x) \le 0.5 \quad dla \quad x < Q_2, \quad F(x) \ge 0.5 \quad dla \quad x \ge Q_2
+\]
+\textbf{Wariancja zmiennej X} nazywamy liczbę:
+\[
+\sigma_X ^2 = E(X - \mu_X)^2 = \sum_{i} (x_i - \mu_X)^2 p(x_i)
+\]
+Jest to również kwadrat odchylenia standardowego $\sigma_X$\\
+\newpage
+\textbf{Własności wariancji}
+
+\[
+\begin{gathered}
+\operatorname{Var} X \ge 0.\\
+\operatorname{Var} X = 0 \iff P(X = k) = 1, \text{ gdzie } k \text{ jest dowolną stałą}\\
+\operatorname{Var}(aX) = a^2 \operatorname{Var} X, \text{ gdzie } a \text{ jest dowolną stałą.}\\
+\operatorname{Var}(X + b) = \operatorname{Var} X, \text{ gdie } b \text{ jest dowolną stałą.}\\
+\operatorname{Var} X = E(X^2) - (EX)^2.\\
+\end{gathered}
+\]
+\textbf{Kwantyl rzędu p} zmiennej losowej X nazywamy liczbę $q_p$ dla której zachodzi:
+\[
+F(x) \le p \quad dla \quad x \le q_p \quad oraz \quad F(x) \ge p \quad dla \quad x \ge 1_p
+\]
+Pierwszym (dolnym) kwartylem $Q_1$ nazywamy $q_{0.25}$\\
+Medianą $Q_2$ nazywamy kwantyl $q_{0.5}$\\
+Trzecim (górnym) kwartylem $Q_3$ nazywamy kwantyl $q_{0.75}$\\
+Rozstęp międzykwartylowy to wielkość $Q_3 - Q_1$\\
+\textbf{Zmienną losową} możemy nazwać ciągłą gdy istnieje funkcja f spełniająca poniższe warunki
+\[
+\begin{gathered}
+  \int_{- \infty}^{\infty} f(x)\,dx = 1\\
+  \forall_x : f(x) \ge 0
+\end{gathered}
+\]
+Funkcję f nazywamy gęstością i określa ona rozkład prawdopodobieństwa zmiennej losowej ciągłej\\
+Dystrybuantę liczymy w poniższy sposobów
+\[
+F(b) = P(x \le b) = \int_{- \infty}^{b} f(x) \,dx
+\]
+Na podstawie podstawowego twierdzenia rachunku całkowego otrzymujemy
+\[
+f(x) = F'(x)
+\]
+
+
+\end{document}
